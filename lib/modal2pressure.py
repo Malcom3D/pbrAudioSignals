@@ -86,7 +86,7 @@ def _hp2_1d(x: np.ndarray, b0: np.float32, b1: np.float32, b2: np.float32, a1: n
 
     for i in range(n):
         xi = x[i]
-        yi = b00 * xi + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2
+        yi = b0 * xi + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2
         y[i] = yi
         x2 = x1
         x1 = xi
