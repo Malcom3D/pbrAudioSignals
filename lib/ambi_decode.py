@@ -133,10 +133,8 @@ class AmbisonicDecoder(BaseProcessor):
     normalize : bool, default True
     """
 
-    def __init__(self, order: int = None, layout: str = "stereo",
-                 speakers: list = None, normalize: bool = True, **kw):
-        super().__init__(order=order, layout=layout,
-                         speakers=speakers, normalize=normalize, **kw)
+    def __init__(self, order: int = None, layout: str = "stereo", speakers: list = None, normalize: bool = True, **kw):
+        super().__init__(order=order, layout=layout, speakers=speakers, normalize=normalize, **kw)
 
     def _resolve_layout(self, props):
         layout = self.p(props, "layout", self.params["layout"])
@@ -152,8 +150,6 @@ class AmbisonicDecoder(BaseProcessor):
         sp = _DEFAULT_LAYOUTS[layout]
         names = [f"spk_{i}" for i in range(len(sp))]
         return names, sp
-
-
 
     def _process(self, x, props):
         C, S = x.shape
